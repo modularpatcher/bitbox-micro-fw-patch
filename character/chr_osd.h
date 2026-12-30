@@ -149,8 +149,8 @@ _Static_assert(sizeof(chr_osd2_t) <= CHR_OSD2_BYTES, "OSD2 size");
 
 enum { OSD_CHR = 1, OSD_EQ = 2, OSD_COMP = 3, OSD_PAD = 4, OSD_DLY = 5, OSD_CLIP = 6 };
 #ifdef CHR_AUX
-enum { OSD_AUX = 7 };                 /* aux.h: CC 63, Return Lvl */
-static const char *aux_send_name(uint32_t cc);  /* aux.h: CC 84/85's title, by the effect's mode (a4) */
+enum { OSD_AUX = 7 };                 /* chr_aux.h: CC 63, Return Lvl */
+static const char *aux_send_name(uint32_t cc);  /* chr_aux.h: CC 84/85's title, by the effect's mode (a4) */
 #endif
 #ifdef CHR_SC
 #define CLIP_SHOW_JCV    11u          /* clip_tempo.h's pop-up: CC 117 while input n's CV owns the mode, this
@@ -993,7 +993,7 @@ static void chs_ui_tick(uint32_t now);           /* chr_save.h */
 #ifdef CHR_SC
 static void clip_row_tick(void);                 /* sidechain.h: the Clip Tempo row (b21) */
 #ifdef CHR_AUX
-static void aux_ui_tick(uint32_t now);           /* aux.h: CC 63's change into the global store */
+static void aux_ui_tick(uint32_t now);           /* chr_aux.h: CC 63's change into the global store */
 static void aux_osd_compose(uint32_t ctrl, uint32_t value, osd_text_t *tx);
 static int aux_osd_offer(uint32_t ctrl, osd_text_t *tx, osd_text_t *out, int show);   /* own "last shown" (a2) */
 #endif

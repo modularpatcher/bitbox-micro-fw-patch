@@ -2978,7 +2978,7 @@ static void clip_method_go(uint8_t *pad, clip_ram_t *c, int idx, uint32_t was, u
  * release does nothing; CC 114 sets the Manual tempo, CC 115 Jungle's cycle; CC
  * 104 and 117-119 are the Jungle Modes', 78, 102, 105 and 107 the deck buttons'. */
 #ifdef CHR_AUX
-static void aux_throw_cc(uint8_t *pad, uint32_t cc, uint32_t v);   /* aux.h: CC 103 / 106, Dub Throw (a5) */
+static void aux_throw_cc(uint8_t *pad, uint32_t cc, uint32_t v);   /* chr_aux.h: CC 103 / 106, Dub Throw (a5) */
 #endif
 
 void clip_cc(uint8_t *pad, uint32_t clk, uint32_t cc, uint32_t val14)

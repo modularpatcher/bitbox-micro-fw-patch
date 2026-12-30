@@ -229,7 +229,7 @@ static int store_ok(const chr_store_t *st)
 #include "rec.h"                                  /* 2.3.12-b15: recording from the gate inputs */
 #endif
 #ifdef CHR_AUX
-#include "aux.h"                                  /* 2.3.14-a1: AUX sends, the return */
+#include "chr_aux.h"                              /* 2.3.14-a1: AUX sends, the return */
 #endif
 #endif
 
