@@ -1,5 +1,5 @@
 /*
- * aux.h -- External FX (2.3.14-a5, --aux; AUX-SENDS-FEASIBILITY.md): the
+ * chr_aux.h -- External FX (2.3.14-a5, --aux; AUX-SENDS-FEASIBILITY.md): the
  * delay's and reverb's sends as aux sends to an output, a return from In 1/2
  * into the master bus and, if asked, into the internal delay or reverb too
  * (a5), and channel 1's CC 63 (Return Lvl, swept in dB) with its pop-up. The

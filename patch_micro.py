@@ -14286,7 +14286,7 @@ def build_character_hook(org, midi_next, features=0, comp=None, sc=False, safe=F
     compress into flash and zp_boot to unpack; flash keeps a veneer for each of
     its functions, which the shims and the other hooks call in its place.
     aux (2.3.14-mod, the default; --aux in testing): CHR_AUX as well
-    (character/aux.h, External FX), as its own frozen object chr13, packed the
+    (character/chr_aux.h, External FX), as its own frozen object chr13, packed the
     same way."""
     global ZP_KEY
     if zp and not sc:
@@ -21225,7 +21225,7 @@ def apply_zp(d):
 # --- X: External FX, the AUX sends (2.3.14-mod; --aux in testing; AUX-SENDS-FEASIBILITY.md) ---
 # Mndscrpt's request (Mod Wiggler, 2026-11-20): the delay's and reverb's sends as
 # aux sends to an output, for external effects. On the 2.3.13-mod default, as
-# its own Character object chr13 (character.c with CHR_AUX: character/aux.h),
+# its own Character object chr13 (character.c with CHR_AUX: character/chr_aux.h),
 # so chr12 and 2.3.13-mod's fingerprint are untouched. Set and forget (the
 # owner): eight Settings rows, global, saved in settings.tml like Clk Loss, and
 # one CC, channel 1's CC 63 (Return Lvl, swept in dB: a2), with its pop-up.
@@ -21250,7 +21250,7 @@ def apply_zp(d):
 # no room left, and D2 is cacheable.
 AUX_VERSION = "2.3.14-mod"           # the default output from 2.3.14-mod: 2.3.13-mod plus External FX
                                      # (tested on modules as 2.3.14-a1 to a8 with --aux)
-AUX_IDS = (0x1b2, 0x1b3, 0x1b6, 0x1b7, 0x1b9, 0x1ba, 0x1bb, 0x1b1, 0x1bd)   # aux.h aux_ids: unregistered, no immediate
+AUX_IDS = (0x1b2, 0x1b3, 0x1b6, 0x1b7, 0x1b9, 0x1ba, 0x1bb, 0x1b1, 0x1bd)   # chr_aux.h aux_ids: unregistered, no immediate
                                      # and not a mod destination (MOD_DEST_LIST): a7 had Return HP on 0x1be,
                                      # which is one, so the Settings page drew it with the three mod boxes
 # Stock's modulation destinations: 49 halfwords (36 ids, then zeros). The UI's
@@ -21275,20 +21275,20 @@ AUX_ROWS = (                         # (label, settings.tml name, values or None
 # Return Lvl (a2): a number, stock's kind 7 as the recording Gain row (0xba,
 # 0x0806b0ac): thousandths of a dB, shown to 0.1 dB (0x0805eb9a) and stepped
 # by 0.1 dB (0x0805ed7a). (label, settings.tml name, kind, min, max, default)
-AUX_NUM_ROW = ("Return Lvl:", "auxretlvl", 7, -60000, 6000, 0)   # aux.h AUX_RLVL_MIN, AUX_RLVL_MAX
+AUX_NUM_ROW = ("Return Lvl:", "auxretlvl", 7, -60000, 6000, 0)   # chr_aux.h AUX_RLVL_MIN, AUX_RLVL_MAX
 assert len(AUX_ROWS) + 1 == len(AUX_IDS)
 AUX_ROW_SLOTS = tuple(SETTINGS_P2_VA + 16 + 2 * i for i in range(2, 2 + len(AUX_IDS)))   # page 3 from slot 2, then page 4
-AUX_HP_HZ = (60, 80, 100, 150, 200, 300, 500, 800, 1200)   # aux.h aux_hp_coef: Butterworth, 48 kHz
-AUX_CC_RET = 63                      # aux.h AUX_CC_RET, channel 1
+AUX_HP_HZ = (60, 80, 100, 150, 200, 300, 500, 800, 1200)   # chr_aux.h aux_hp_coef: Butterworth, 48 kHz
+AUX_CC_RET = 63                      # chr_aux.h AUX_CC_RET, channel 1
 # Dub Throw (a5): a per-pad row (in the pad store, so it saves with the pad,
 # and on every pad page after Rec In, as the Gate In family's), and the pad's
 # delay or reverb send held full while its gate input is high or CC 103 / 106
 # is held on the pad's channel (clip_cc, every pad's hidden Clip voice).
-DUB_ID = 0x1c1                       # aux.h AUX_DUB_ID: unregistered in stock, never an immediate in it
+DUB_ID = 0x1c1                       # chr_aux.h AUX_DUB_ID: unregistered in stock, never an immediate in it
 DUB_ROW = ("Dub Throw:", "dubthrow",
            ("Off",) + tuple(f"{e} {n}" for e in ("Del", "Rev", "D+R") for n in range(1, 9)))   # a7: D+R 1-8
 DUB_AFTER = REC_IN_ID                # on each pad page, after Rec In
-DUB_CCS = (103, 106)                 # aux.h AUX_CC_DTHROW, AUX_CC_RTHROW: the pad's channel
+DUB_CCS = (103, 106)                 # chr_aux.h AUX_CC_DTHROW, AUX_CC_RTHROW: the pad's channel
 DUB_SETTERS = (                      # (bhi.w site, stock target, entry): each class's ids past its switch
     (0x080b1af2, 0x080b1110, "xdubA"),   # the Sample class: ids above 0x169 go back to its event loop
     (0x080b6cfc, 0x080b6f04, "xdubB"),   # the Clip class: ids above 0xd5 (CLIP_ROW_BHI)
@@ -21302,8 +21302,8 @@ DUB_DECS = (                         # (site, which): each class's send tests, v
 DUB_ADDS = (                         # (site, which): each send's bl 0x080a33ec (dst, src, s0): bl xsadd<which>
     (0x080b25f4, 0), (0x080b14ac, 1), (0x080b80aa, 2), (0x080b805c, 3),
 )
-AUX_RAM = 0x3001e000                 # aux.h AUX_RAM: D2 SRAM1, below the unpacked object
-AUX_RAM_BYTES = 0xc00                # aux.h AUX_RAM_BYTES: settings, UI, audio, buffers, Dub Throw at +0xa00
+AUX_RAM = 0x3001e000                 # chr_aux.h AUX_RAM: D2 SRAM1, below the unpacked object
+AUX_RAM_BYTES = 0xc00                # chr_aux.h AUX_RAM_BYTES: settings, UI, audio, buffers, Dub Throw at +0xa00
 assert ZP_PROBS + 0x2000 <= AUX_RAM and AUX_RAM + AUX_RAM_BYTES <= ZP_RAM
 AUX_VT = ((0x080de090, 0x080a7e79, "aux_dly"),   # the delay's vtable +0xc: render, then the next node
           (0x080de1ac, 0x080a9691, "aux_rev"),   # the reverb's
@@ -21322,7 +21322,7 @@ AUX_SITES = (                        # (site, entry): X's head insertions, as Q'
     (0x0807c5be, "xpost"),           # the Settings apply-all post
     (0x0807d51c, "xedit"),           # the Settings live-edit post
 )
-AUX_GUARDS = (                       # (va, bytes, what): the facts aux.h rests on
+AUX_GUARDS = (                       # (va, bytes, what): the facts chr_aux.h rests on
     (0x080a7852, "05f1d00a", "the delay's tracker at +0xd0"),
     (0x080a7a7c, "fef7d8f820b995f88030002b40f0e880",
      "the delay's idle test: asleep only with its last line flushed (+0x80)"),
@@ -21349,7 +21349,7 @@ AUX_GUARDS = (                       # (va, bytes, what): the facts aux.h rests 
                  "e5ffc4f8940020b14ff40042002113f038f941f279034ff40040a4f89a3098f7d5ffc4f89c0020b14ff4"
                  "0042002113f028f940f688634ff40040a4f8a23098f7c5ffc4f8a40020b14ff40042002113f018f940f6"
                  "5b434ff40040a4f8aa3098f7b5ffc4f8ac00",
-     "the reverb kernel's twelve lines (aux.h aux_rev_lines, aux_rev_sizes)"),
+     "the reverb kernel's twelve lines (chr_aux.h aux_rev_lines, aux_rev_sizes)"),
     (0x080a5f4c, "10b54ff480310446fdf7daf84ff47a6320466361fdf738f900232046a361",
      "the predelay: 0x10000 frames a side"),
     (0x080a9b6c, "04f17800fcf7ecf9", "... at the reverb's +0x78"),
